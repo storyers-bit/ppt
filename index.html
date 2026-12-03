@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub 소개</title>
+<style>
+  :root { --green:#2da44e; --ink:#24292f; --panel:#2f363d; --mute:#57606a; --line:#d0d7de; --soft:#f6f8fa; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; background:#111; overflow:hidden; }
+  body { font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif; display:flex; align-items:center; justify-content:center; }
+  #stage { width:1280px; height:720px; position:relative; transform-origin:center center; flex:none; }
+  .slide { position:absolute; inset:0; padding:64px 72px; display:none; }
+  .slide.active { display:block; }
+  .dark { background:var(--ink); color:#fff; }
+  .light { background:#fff; color:var(--ink); }
+  h1 { font-size:56px; font-weight:700; }
+  .sub { font-size:26px; color:#b6e3c5; margin-top:16px; }
+  .cards { display:flex; gap:32px; margin-top:64px; }
+  .card { flex:1; background:var(--panel); border-radius:16px; padding:32px; height:300px; }
+  .badge { width:56px; height:56px; border-radius:50%; background:var(--green); color:#fff; font-size:24px; font-weight:700; display:flex; align-items:center; justify-content:center; flex:none; }
+  .card h2 { font-size:30px; margin:24px 0 12px; }
+  .card p { font-size:20px; line-height:1.6; color:#d0d7de; }
+  .steps { margin-top:40px; display:flex; flex-direction:column; gap:22px; }
+  .row { display:flex; align-items:center; gap:24px; }
+  code { width:560px; background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:14px 20px; font:20px 'Courier New',monospace; flex:none; }
+  .desc { font-size:22px; color:var(--mute); }
+  #pager { position:absolute; right:72px; bottom:32px; font-size:18px; }
+  .dark #pager { color:#8b949e; } .light #pager { color:var(--mute); }
+  @media print {
+    @page { size:1280px 720px; margin:0; }
+    html, body { height:auto; overflow:visible; background:none; display:block; }
+    #stage { transform:none !important; width:1280px; height:auto; }
+    .slide { display:block; position:relative; width:1280px; height:720px; page-break-after:always; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    #pager { display:none; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <section class="slide dark active">
+    <h1>GitHub란?</h1>
+    <p class="sub">코드를 저장하고, 함께 작업하고, 변경 이력을 관리하는 플랫폼</p>
+    <div class="cards">
+      <div class="card"><div class="badge">1</div><h2>버전 관리</h2><p>파일이 바뀐 이력을 모두 기록하고, 언제든 이전 상태로 되돌릴 수 있어요.</p></div>
+      <div class="card"><div class="badge">2</div><h2>협업</h2><p>여러 사람이 같은 프로젝트를 나눠 작업하고, 변경 내용을 검토해 합칠 수 있어요.</p></div>
+      <div class="card"><div class="badge">3</div><h2>공유·백업</h2><p>내 컴퓨터의 파일을 온라인 저장소에 보관하고, 어디서나 내려받을 수 있어요.</p></div>
+    </div>
+    <div id="pager">1 / 2</div>
+  </section>
+  <section class="slide light">
+    <h1>기본 사용 흐름</h1>
+    <div class="steps">
+      <div class="row"><div class="badge">1</div><code>git init</code><span class="desc">내 폴더를 Git 저장소로 만들기</span></div>
+      <div class="row"><div class="badge">2</div><code>git add .</code><span class="desc">변경된 파일을 커밋 대기 목록에 담기</span></div>
+      <div class="row"><div class="badge">3</div><code>git commit -m "메시지"</code><span class="desc">변경 내용을 이력으로 기록하기</span></div>
+      <div class="row"><div class="badge">4</div><code>git remote add origin 주소</code><span class="desc">GitHub 저장소와 연결하기</span></div>
+      <div class="row"><div class="badge">5</div><code>git push -u origin main</code><span class="desc">GitHub로 올리기</span></div>
+    </div>
+    <div id="pager">2 / 2</div>
+  </section>
+</div>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const stage = document.getElementById('stage');
+  let cur = 0;
+  function show(n) {
+    cur = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+  }
+  function fit() {
+    const k = Math.min(innerWidth / 1280, innerHeight / 720);
+    stage.style.transform = 'scale(' + k + ')';
+  }
+  addEventListener('resize', fit); fit();
+  addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(cur + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(cur - 1); }
+  });
+  addEventListener('click', e => show(e.clientX < innerWidth / 3 ? cur - 1 : cur + 1));
+</script>
+</body>
+</html>
